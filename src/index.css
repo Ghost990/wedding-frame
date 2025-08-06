@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', sans-serif;
+    /* Enable hardware acceleration */
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    /* Improve text rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+    background-color: #ffffff;
+    color: #1f2937;
+    
+    /* Mobile optimizations */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-overflow-scrolling: touch;
+    overflow-scrolling: touch;
+    
+    /* Prevent bounce scrolling on iOS */
+    overscroll-behavior: none;
+    
+    /* Support for safe areas (iPhone X+ notches) */
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+  }
+
+  /* Remove tap highlight on mobile */
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  /* Improve mobile input handling */
+  input, button, select, textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-yellow-600 hover:bg-yellow-700 active:bg-yellow-800 text-white font-medium px-6 py-3 rounded-lg transition-all duration-200;
+    /* Mobile touch optimization */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .btn-secondary {
+    @apply bg-yellow-50 hover:bg-yellow-100 active:bg-yellow-200 text-yellow-600 border border-yellow-600 font-medium px-6 py-3 rounded-lg transition-all duration-200;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Camera specific components */
+  .camera-container {
+    @apply relative overflow-hidden;
+    /* Optimize for camera rendering */
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .camera-video {
+    @apply block w-full h-auto;
+    /* Optimize video playback */
+    object-fit: cover;
+    transform-style: preserve-3d;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .touch-button {
+    @apply transition-all duration-200 transform;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    will-change: transform;
+  }
+
+  .touch-button:active {
+    transform: scale(0.95);
+  }
+
+  /* Responsive text sizing */
+  .text-responsive {
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
+  }
+
+  .text-responsive-lg {
+    font-size: clamp(1.125rem, 4vw, 1.5rem);
+  }
+
+  .text-responsive-xl {
+    font-size: clamp(1.5rem, 5vw, 2.25rem);
+  }
+
+  /* Loading animations */
+  @keyframes pulse-gold {
+    0%, 100% {
+      opacity: 1;
+      background-color: rgb(217 119 6);
+    }
+    50% {
+      opacity: 0.7;
+      background-color: rgb(245 158 11);
+    }
+  }
+
+  .animate-pulse-gold {
+    animation: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Flash effect */
+  @keyframes camera-flash {
+    0% { opacity: 0; }
+    10% { opacity: 0.9; }
+    100% { opacity: 0; }
+  }
+
+  .camera-flash {
+    animation: camera-flash 0.3s ease-out;
+  }
+}
+
+@layer utilities {
+  /* Safe area utilities */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .pl-safe {
+    padding-left: env(safe-area-inset-left);
+  }
+  
+  .pr-safe {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Mobile-specific utilities */
+  .min-h-screen-mobile {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .aspect-video-mobile {
+    aspect-ratio: 16/9;
+  }
+  
+  @media (max-aspect-ratio: 1/1) {
+    .aspect-video-mobile {
+      aspect-ratio: 9/16;
+    }
+  }
+
+  /* Performance optimized classes */
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  .hardware-acceleration {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+
+  .prevent-zoom {
+    touch-action: manipulation;
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    .btn-primary {
+      @apply border-2 border-white;
+    }
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Dark mode preparations */
+  @media (prefers-color-scheme: dark) {
+    .camera-container {
+      @apply bg-gray-900;
+    }
+  }
+}
+
+/* Mobile-specific media queries */
+@media (max-width: 768px) {
+  .mobile-optimized {
+    font-size: 16px; /* Prevent zoom on focus */
+  }
+  
+  /* Larger tap targets for mobile */
+  .touch-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Landscape mobile optimizations */
+@media (max-height: 500px) and (orientation: landscape) {
+  body {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  
+  .landscape-compact {
+    @apply py-2;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 320px) {
+  .text-responsive {
+    font-size: 0.75rem;
+  }
+  
+  .text-responsive-lg {
+    font-size: 1rem;
+  }
+  
+  .text-responsive-xl {
+    font-size: 1.25rem;
+  }
+}

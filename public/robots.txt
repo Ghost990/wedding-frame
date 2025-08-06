@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Wedding Photo Booth PWA
+Sitemap: https://wedding-frame.app/sitemap.xml
